@@ -24,9 +24,9 @@
     "title": "Miami Heat vs. New York Knicks (NBA Cup)",
     "competition": "NBA",
     "broadcaster": "Amazon Prime Video",
-    "start_time": "2026-11-27T21:00:00",
-    "end_time": "2026-11-27T23:30:00",
-    "details": "NBA Cup Black Friday special broadcast, exclusive live on Amazon Prime Video",
+    "start_time": "2026-11-28T01:00:00+01:00",
+    "end_time": "2026-11-28T03:30:00+01:00",
+    "details": "NBA Cup Black Friday special broadcast (7:00 PM ET Nov 27 = 01:00 CET Nov 28), exclusive live on Amazon Prime Video",
     "created_at": "2026-11-16T16:40:58.485505"
   },
   {
@@ -34,20 +34,10 @@
     "title": "Los Angeles Lakers vs. San Antonio Spurs (NBA Cup)",
     "competition": "NBA",
     "broadcaster": "Amazon Prime Video",
-    "start_time": "2026-11-27T23:30:00",
-    "end_time": "2026-11-28T02:00:00",
-    "details": "NBA Cup marquee matchup, live stream on Amazon Prime Video",
+    "start_time": "2026-11-28T03:30:00+01:00",
+    "end_time": "2026-11-28T06:00:00+01:00",
+    "details": "NBA Cup marquee matchup (9:30 PM ET Nov 27 = 03:30 CET Nov 28), live stream on Amazon Prime Video",
     "created_at": "2026-11-16T16:40:58.845597"
-  },
-  {
-    "uid": "3a6809e3a2002527c6939cf38b75f735@sports2calendar",
-    "title": "UEFA Champions League Matchday 5 Highlights (sportstudio)",
-    "competition": "UEFA Champions League",
-    "broadcaster": "ZDF",
-    "start_time": "2026-11-25T23:00:00",
-    "end_time": "2026-11-26T00:00:00",
-    "details": "ZDF free-to-air sportstudio official UEFA Champions League matchday highlights and tactical analysis",
-    "created_at": "2026-11-16T16:40:59.005014"
   },
   {
     "uid": "48d5feaaef9f8e808aa126a7e34b287e@sports2calendar",
@@ -88,5 +78,240 @@
     "end_time": "2026-11-19T04:31:00",
     "details": "Serie A Matchday 11 fixture, broadcast on CCTV-5 (09:01 CST)",
     "created_at": "2026-11-18T10:06:35.882096"
+  },
+  {
+    "uid": "f5fdd632b426fae6bad4f6f6e3a7c9d3@sports2calendar",
+    "title": "法兰克福 vs. 霍芬海姆",
+    "competition": "德甲",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-11-21T15:30:00+01:00",
+    "end_time": "2026-11-21T18:00:00",
+    "details": "德甲第10轮焦点战 CCTV-5 电视现场直播（北京时间 22:30）",
+    "created_at": "2026-11-19T10:08:31.672114"
+  },
+  {
+    "uid": "baf48bdcb53cdb7686e6218647b6571d@sports2calendar",
+    "title": "利物浦 vs. 曼联",
+    "competition": "英超",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-11-22T20:00:00+01:00",
+    "end_time": "2026-11-22T22:30:00+01:00",
+    "details": "英超焦点双红会 CCTV-5 赛事转播/录播（欧洲时间 20:00）",
+    "created_at": "2026-11-19T10:09:13.192617"
+  },
+  {
+    "uid": "6f7cc4c7fc7ed686e6ed563ef3a16464@sports2calendar",
+    "title": "休斯敦火箭 vs. 丹佛掘金 (NBA Cup)",
+    "competition": "NBA",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-11-21T03:50:00+01:00",
+    "end_time": "2026-11-21T06:30:00+01:00",
+    "details": "NBA杯赛小组赛焦点战 CCTV-5 电视现场直播（北京时间 10:50）",
+    "created_at": "2026-11-20T10:05:39.197686"
+  },
+  {
+    "uid": "3304a8b3e50b10533db9a3e51941ffdf@sports2calendar",
+    "title": "达拉斯独行侠 vs. 丹佛掘金 (NBA Cup)",
+    "competition": "NBA",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-11-25T04:00:00+01:00",
+    "end_time": "2026-11-25T06:30:00+01:00",
+    "details": "NBA杯小组赛焦点战 CCTV-5 电视现场直播（北京时间 11月25日 11:00）",
+    "created_at": "2026-11-25T10:05:09.585496"
+  },
+  {
+    "uid": "5352b2ff10a9f66acee40bc885253584@sports2calendar",
+    "title": "洛杉矶湖人 vs. 圣安东尼奥马刺 (NBA Cup)",
+    "competition": "NBA",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-11-28T03:30:00+01:00",
+    "end_time": "2026-11-28T06:00:00",
+    "details": "NBA杯小组赛西部C组焦点战 CCTV-5 电视现场直播（北京时间 11月28日 10:30）",
+    "created_at": "2026-11-26T10:04:47.996554"
+  },
+  {
+    "uid": "4d95617a44fbad0036f72790c196304a@sports2calendar",
+    "title": "Bayer 04 Leverkusen vs. RB Leipzig (DFB-Pokal)",
+    "competition": "DFB-Pokal",
+    "broadcaster": "ZDF",
+    "start_time": "2026-12-02T18:00:00+01:00",
+    "end_time": "2026-12-02T20:30:00",
+    "details": "德国杯 1/8 决赛焦点战，ZDF 免费电视直播（18:00 CET 开球）",
+    "created_at": "2026-11-30T10:06:00.541346"
+  },
+  {
+    "uid": "32942cf677550b5dea8865fd0aeffd94@sports2calendar",
+    "title": "Eintracht Frankfurt vs. Borussia Dortmund (DFB-Pokal)",
+    "competition": "DFB-Pokal",
+    "broadcaster": "ARD (Das Erste)",
+    "start_time": "2026-12-02T20:45:00+01:00",
+    "end_time": "2026-12-02T23:15:00",
+    "details": "德国杯 1/8 决赛焦点战，ARD (Das Erste) 免费电视直播（20:45 CET 开球，20:15 起播前瞻）",
+    "created_at": "2026-11-30T10:06:00.716640"
+  },
+  {
+    "uid": "9eca323e9fbd5345090bfbd33cd790a1@sports2calendar",
+    "title": "Philadelphia 76ers vs. Atlanta Hawks (Emirates NBA Cup Quarterfinal)",
+    "competition": "NBA",
+    "broadcaster": "Amazon Prime Video",
+    "start_time": "2026-12-05T01:00:00+01:00",
+    "end_time": "2026-12-05T03:30:00",
+    "details": "Emirates NBA Cup Quarterfinal (Fri Dec 4, 7:00 PM ET = Sat Dec 5, 01:00 CET), exclusive live stream on Amazon Prime Video",
+    "created_at": "2026-12-02T10:04:32.566647"
+  },
+  {
+    "uid": "d1e4e49bb3a254f8401513dfb2c77fe3@sports2calendar",
+    "title": "San Antonio Spurs vs. Dallas Mavericks (Emirates NBA Cup Quarterfinal)",
+    "competition": "NBA",
+    "broadcaster": "Amazon Prime Video",
+    "start_time": "2026-12-05T03:30:00+01:00",
+    "end_time": "2026-12-05T06:00:00",
+    "details": "Emirates NBA Cup Quarterfinal (Fri Dec 4, 9:30 PM ET = Sat Dec 5, 03:30 CET), exclusive live stream on Amazon Prime Video",
+    "created_at": "2026-12-02T10:04:34.236686"
+  },
+  {
+    "uid": "962fa50e38b97d30ef503745876aee14@sports2calendar",
+    "title": "Boston Celtics vs. Detroit Pistons (Emirates NBA Cup Quarterfinal)",
+    "competition": "NBA",
+    "broadcaster": "Amazon Prime Video",
+    "start_time": "2026-12-06T01:30:00+01:00",
+    "end_time": "2026-12-06T04:00:00",
+    "details": "Emirates NBA Cup Quarterfinal (Sat Dec 5, 7:30 PM ET = Sun Dec 6, 01:30 CET), exclusive live stream on Amazon Prime Video",
+    "created_at": "2026-12-02T10:04:35.666130"
+  },
+  {
+    "uid": "c94aa3d0ea2f0962f3a40f20548c4b56@sports2calendar",
+    "title": "Memphis Grizzlies vs. Portland Trail Blazers (Emirates NBA Cup Quarterfinal)",
+    "competition": "NBA",
+    "broadcaster": "Amazon Prime Video",
+    "start_time": "2026-12-06T04:00:00+01:00",
+    "end_time": "2026-12-06T06:30:00",
+    "details": "Emirates NBA Cup Quarterfinal (Sat Dec 5, 10:00 PM ET = Sun Dec 6, 04:00 CET), exclusive live stream on Amazon Prime Video",
+    "created_at": "2026-12-02T10:04:37.118240"
+  },
+  {
+    "uid": "53a4f3a85c03a1ba041aa21eb9147cd2@sports2calendar",
+    "title": "曼联 vs. 考文垂城 (Manchester United vs. Coventry City)",
+    "competition": "英超",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-12-05T15:55:00+01:00",
+    "end_time": "2026-12-05T18:15:00+01:00",
+    "details": "2026/2027赛季英超第14轮，CCTV-5 电视现场直播（北京时间 12月5日 22:55 起播，23:00 开球）",
+    "created_at": "2026-12-05T10:04:44.191131"
+  },
+  {
+    "uid": "08d23c13ea273c3c0538bdf226b9e57c@sports2calendar",
+    "title": "FC Bayern München vs. SK Slavia Praha (UEFA Champions League)",
+    "competition": "UEFA Champions League",
+    "broadcaster": "Amazon Prime Video",
+    "start_time": "2026-12-08T21:00:00+01:00",
+    "end_time": "2026-12-08T23:30:00+01:00",
+    "details": "UEFA Champions League Matchday 6, exclusive live stream on Amazon Prime Video Germany (Kickoff 21:00 CET, pre-match from 20:00 CET)",
+    "created_at": "2026-12-05T10:04:50.970647"
+  },
+  {
+    "uid": "29a9f799015e01c9069850850ad14020@sports2calendar",
+    "title": "Boston Celtics vs. Atlanta Hawks (Emirates NBA Cup Semifinal)",
+    "competition": "NBA",
+    "broadcaster": "Amazon Prime Video",
+    "start_time": "2026-12-09T01:00:00+01:00",
+    "end_time": "2026-12-09T03:30:00",
+    "details": "Emirates NBA Cup Semifinal (Tue Dec 8, 7:00 PM ET = Wed Dec 9, 01:00 CET), exclusive live stream on Amazon Prime Video",
+    "created_at": "2026-12-07T10:02:54.532511"
+  },
+  {
+    "uid": "697254bfc6724f2ac674a61aaf17952c@sports2calendar",
+    "title": "San Antonio Spurs vs. Memphis Grizzlies (Emirates NBA Cup Semifinal)",
+    "competition": "NBA",
+    "broadcaster": "Amazon Prime Video",
+    "start_time": "2026-12-09T03:30:00+01:00",
+    "end_time": "2026-12-09T06:00:00",
+    "details": "Emirates NBA Cup Semifinal (Tue Dec 8, 9:30 PM ET = Wed Dec 9, 03:30 CET), exclusive live stream on Amazon Prime Video",
+    "created_at": "2026-12-07T10:03:03.249445"
+  },
+  {
+    "uid": "9370c5a86c4ebee6c3df854a188bc199@sports2calendar",
+    "title": "圣安东尼奥马刺 vs. 孟菲斯灰熊 (Emirates NBA Cup Semifinal)",
+    "competition": "NBA",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-12-09T03:30:00+01:00",
+    "end_time": "2026-12-09T06:00:00+01:00",
+    "details": "2026 Emirates NBA Cup 西部半决赛焦点战，CCTV-5 电视现场直播（北京时间 12月9日 10:30 开赛）",
+    "created_at": "2026-12-08T10:04:36.192702"
+  },
+  {
+    "uid": "c3cf3dd0b18d925c0d2f3eaf3b792744@sports2calendar",
+    "title": "Boston Celtics vs. San Antonio Spurs (Emirates NBA Cup Championship)",
+    "competition": "NBA",
+    "broadcaster": "Amazon Prime Video",
+    "start_time": "2026-12-12T02:00:00+01:00",
+    "end_time": "2026-12-12T04:30:00",
+    "details": "2026 Emirates NBA Cup Championship Game at Hinkle Fieldhouse, Indianapolis (Fri Dec 11, 8:00 PM ET = Sat Dec 12, 02:00 CET; tipoff 8:30 PM ET), exclusive live stream on Amazon Prime Video",
+    "created_at": "2026-12-09T10:04:46.281725"
+  },
+  {
+    "uid": "49c9fcf7671bb44f764570a00ef1f17e@sports2calendar",
+    "title": "利物浦 vs. 利兹联 (Liverpool vs. Leeds United)",
+    "competition": "英超",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-12-12T16:00:00+01:00",
+    "end_time": "2026-12-12T18:30:00",
+    "details": "2026/2027赛季英超第15轮，CCTV-5 电视现场直播（北京时间 12月12日 23:00 开球 / 16:00 CET）",
+    "created_at": "2026-12-12T10:05:07.315056"
+  },
+  {
+    "uid": "9bc9b68a63c4b114e7312dfbe5713f86@sports2calendar",
+    "title": "阿森纳 vs. 伯恩茅斯 (Arsenal vs. Bournemouth)",
+    "competition": "英超",
+    "broadcaster": "CCTV-5+",
+    "start_time": "2026-12-13T14:55:00+01:00",
+    "end_time": "2026-12-13T17:25:00",
+    "details": "2026/2027赛季英超第15轮，CCTV-5+ 电视现场直播（北京时间 12月13日 21:55 起播，22:00 开球 / 15:00 CET）",
+    "created_at": "2026-12-13T10:03:43.509008",
+    "gcal_synced": true
+  },
+  {
+    "uid": "6f58bb038fc9a423828944b9cea76810@sports2calendar",
+    "title": "国际米兰 vs. 都灵 (Inter Milan vs. Torino)",
+    "competition": "意甲",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-12-13T15:00:00+01:00",
+    "end_time": "2026-12-13T17:30:00",
+    "details": "2026/2027赛季意甲第15轮，CCTV-5 电视现场直播（北京时间 12月13日 22:00 / 15:00 CET 开球）",
+    "created_at": "2026-12-13T10:04:00.231227",
+    "gcal_synced": true
+  },
+  {
+    "uid": "122441c93f39f7a389ddc368be06817c@sports2calendar",
+    "title": "雷恩 vs. 摩纳哥 (Stade Rennes vs. AS Monaco)",
+    "competition": "法甲",
+    "broadcaster": "CCTV-5+",
+    "start_time": "2026-12-13T17:15:00+01:00",
+    "end_time": "2026-12-13T19:45:00",
+    "details": "2026/2027赛季法甲第14轮，CCTV-5+ 电视现场直播（北京时间 12月14日 00:15 / 17:15 CET 开球）",
+    "created_at": "2026-12-13T10:04:00.231263",
+    "gcal_synced": true
+  },
+  {
+    "uid": "24bde2ab15931def5ee39e613717c9f9@sports2calendar",
+    "title": "克利夫兰骑士 vs. 圣安东尼奥马刺 (Cleveland Cavaliers vs. San Antonio Spurs)",
+    "competition": "NBA",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-12-16T02:00:00+01:00",
+    "end_time": "2026-12-16T04:30:00",
+    "details": "2026/2027赛季NBA常规赛，CCTV-5 电视现场直播（北京时间 12月16日 09:00 / 02:00 CET 开赛）",
+    "created_at": "2026-12-15T10:05:43.513546",
+    "gcal_synced": false
+  },
+  {
+    "uid": "7b5ee4847ed1141ee87866d0dc6e5a0e@sports2calendar",
+    "title": "Golden State Warriors vs. Toronto Raptors",
+    "competition": "NBA",
+    "broadcaster": "Amazon Prime Video",
+    "start_time": "2026-12-19T01:30:00+01:00",
+    "end_time": "2026-12-19T04:00:00",
+    "details": "2026/2027 NBA Regular Season, flexed into Amazon Prime Video national live broadcast (Fri Dec 18, 7:30 PM EST = Sat Dec 19, 01:30 CET; replaced Clippers at Heat)",
+    "created_at": "2026-12-15T10:05:44.968264",
+    "gcal_synced": false
   }
 ]

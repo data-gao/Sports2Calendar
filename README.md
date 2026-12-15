@@ -1,98 +1,24 @@
-# Sports2Calendar
+# Sports2Calendar 赛事转播自动监控与日历同步
 
-> Automated sports broadcast schedule tracking, iCalendar (.ics) generation, and Google Calendar sync.
+每天上午 10:00 自动检索以下重点赛事的**现场直播（Live）**计划，并同步至 Google Calendar（**Sports_Live** 日历）与本地 iCalendar 文件：
+1. **NBA** (Amazon Prime Video、CCTV-5)
+2. **德国国家男子足球队** (ARD / Das Erste、ZDF、CCTV-5)
+3. **UEFA Champions League 欧洲冠军联赛** (Amazon Prime Video 独家周二、ZDF 现场直播)
+4. **欧洲五大联赛（英超、西甲、德甲、意甲、法甲）CCTV-5 / 央视体育现场直播**
 
-Sports2Calendar aggregates live sports broadcast schedules across key platforms and leagues, maintains a deduplicated event database, exports standard iCalendar files, and synchronizes match events directly to Google Calendar with customizable reminders.
+> ⚠️ **核心过滤规则（Live Only）**：
+> 严格仅录入**现场直播（Live）**赛事。严禁加入任何“实况录像”、“录像”、“重播”、“回放”、“集锦”、“精选”（Re-Live、Wiederholung、Highlights、Zusammenfassung）。
 
----
+## 监控平台
 
-## 🏆 Supported Competitions & Channels
+- **Amazon Prime Video** (德区独家欧冠周二现场直播、NBA Cup 现场直播)
+- **德国公共电视台免费频道** (ARD / Das Erste、ZDF 德国男足及德国杯/欧冠现场直播)
+- **CCTV-5 / CCTV-5+ / 央视体育** (NBA、欧洲五大联赛**全场现场直播**，过滤一切白天/深夜录像)
 
-- **NBA**: Regular season & Emirates NBA Cup games (Amazon Prime Video, CCTV-5)
-- **UEFA Champions League**: Tuesday marquee matches, official highlights, and finals (Amazon Prime Video DE, ZDF sportstudio, CCTV-5)
-- **European Top Leagues**: Premier League, La Liga, Bundesliga, Serie A, Ligue 1 highlights & live broadcasts
-- **National Team Tournaments**: UEFA Nations League, World Cup Qualifiers (ARD / Das Erste, ZDF)
+## 核心配置与文件
 
-### Monitored Platforms
-- **Amazon Prime Video** (DE & International Prime sports coverage)
-- **German Public Broadcasters** (ARD / Das Erste, ZDF sportstudio)
-- **Sports Television Channels** (CCTV-5 / CCTV-5+ / CCTV Sports)
-
----
-
-## 📦 Features
-
-- **iCalendar (.ics) Export**: Generates RFC 5545 compliant `.ics` calendar files, compatible with Apple Calendar, Google Calendar, Outlook, and mobile devices.
-- **Automated Alarms**: Configures pre-match alarm triggers (default 30 minutes before kickoff) for notifications.
-- **Google Calendar Sync**: Integrates with Google Calendar (`gcalendar` CLI or API) to sync events seamlessly into designated calendars.
-- **Deduplication Engine**: Uses cryptographic hashing (`MD5(title + start_time + broadcaster)`) to prevent duplicate entries across runs.
-- **Desktop Alerts**: Triggers native desktop notifications on macOS / Linux upon scheduling new matches.
-
----
-
-## 📁 Project Structure
-
-```text
-.
-├── sports_sync.py        # Core CLI & synchronization tool
-├── events_data.json      # Local deduplicated events database
-├── sports_schedule.ics   # Exported standard iCalendar file
-├── .env.example          # Environment configuration template
-└── README.md             # Project documentation
-```
-
----
-
-## 🚀 Quick Start
-
-### 1. Prerequisites
-
-- Python 3.8+
-- (Optional) `gcalendar` CLI configured if syncing to Google Calendar.
-
-### 2. Configuration
-
-Copy `.env.example` to `.env` or set the environment variable:
-
-```bash
-cp .env.example .env
-export GOOGLE_CALENDAR_ID="your-calendar-id@group.calendar.google.com"
-```
-
-> **Note**: If `GOOGLE_CALENDAR_ID` is omitted, it defaults to your `primary` Google Calendar.
-
-### 3. Usage
-
-#### List Scheduled Events
-```bash
-python3 sports_sync.py list
-```
-
-#### Add a New Match Event
-```bash
-python3 sports_sync.py add \
-  "Germany vs. Netherlands" \
-  "UEFA Nations League" \
-  "ARD (Das Erste)" \
-  "2026-11-20T20:45:00" \
-  "2026-11-20T23:15:00" \
-  "UEFA Nations League matchday fixture"
-```
-
-#### Re-export iCalendar (.ics)
-```bash
-python3 sports_sync.py export
-```
-
----
-
-## 🗓 Importing to Your Calendar
-
-- **Apple Calendar / Outlook**: Double-click or open `sports_schedule.ics` to subscribe or import.
-- **Google Calendar**: Go to Google Calendar Settings -> *Import & Export* -> Select `sports_schedule.ics` -> Choose target calendar -> *Import*.
-
----
-
-## 📄 License
-
-MIT License. See [LICENSE](LICENSE) for details.
+- **目标日历**：Google Calendar `Sports_Live`
+  - Calendar ID: `368d686b0d872d1813a5e5ed87a809ad0e4791fa32b54859f620deab5a31747d@group.calendar.google.com`
+- `sports_sync.py`: 赛事同步工具，内置自动剔除录像/重播机制，生成本地 `.ics` 并通过 `gcalendar` 推送至 `Sports_Live`。
+- `sports_schedule.ics`: 本地 iCalendar 格式文件（含开赛前 30 分钟提醒）。
+- `events_data.json`: 本地去重数据库（仅保留 Live 直播）。
