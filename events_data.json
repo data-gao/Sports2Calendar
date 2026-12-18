@@ -304,14 +304,75 @@
     "gcal_synced": false
   },
   {
-    "uid": "7b5ee4847ed1141ee87866d0dc6e5a0e@sports2calendar",
+    "uid": "abfbe6ee615496915c2b8dc11ec22350@sports2calendar",
     "title": "Golden State Warriors vs. Toronto Raptors",
     "competition": "NBA",
     "broadcaster": "Amazon Prime Video",
-    "start_time": "2026-12-19T01:30:00+01:00",
-    "end_time": "2026-12-19T04:00:00",
-    "details": "2026/2027 NBA Regular Season, flexed into Amazon Prime Video national live broadcast (Fri Dec 18, 7:30 PM EST = Sat Dec 19, 01:30 CET; replaced Clippers at Heat)",
-    "created_at": "2026-12-15T10:05:44.968264",
-    "gcal_synced": false
+    "start_time": "2026-12-19T01:00:00+01:00",
+    "end_time": "2026-12-19T03:30:00",
+    "details": "2026/2027 NBA Regular Season, live on Amazon Prime Video (Fri Dec 18, 7:00 PM EST tipoff / 6:30 PM EST broadcast = Sat Dec 19, 01:00 CET)",
+    "created_at": "2026-12-17T10:05:19.831969",
+    "gcal_synced": true,
+    "gcal_link": "https://www.google.com/calendar/event?eid=aDQ1OGZidG5kaTJ2cXBnbmRsNTIxbG1ubTggMzY4ZDY4NmIwZDg3MmQxODEzYTVlNWVkODdhODA5YWQwZTQ3OTFmYTMyYjU0ODU5ZjYyMGRlYWI1YTMxNzQ3ZEBn"
+  },
+  {
+    "uid": "0ba2105c9651392da521a8b7e3ceae68@sports2calendar",
+    "title": "勒沃库森 vs. 法兰克福 (Bayer Leverkusen vs. Eintracht Frankfurt)",
+    "competition": "德甲",
+    "broadcaster": "CCTV-5+",
+    "start_time": "2026-12-19T15:30:00+01:00",
+    "end_time": "2026-12-19T18:00:00",
+    "details": "2026/2027赛季德甲第14轮，CCTV-5+ 电视现场直播（15:30 CET / 北京时间 12月19日 22:30 开球）",
+    "created_at": "2026-12-17T10:08:00",
+    "gcal_synced": true,
+    "gcal_link": "https://www.google.com/calendar/event?eid=Zm0xMHZwazBhbGsyMTE1NTI0ZHNhazhua3MgMzY4ZDY4NmIwZDg3MmQxODEzYTVlNWVkODdhODA5YWQwZTQ3OTFmYTMyYjU0ODU5ZjYyMGRlYWI1YTMxNzQ3ZEBn"
+  },
+  {
+    "uid": "97143b83db07c8cc1d3226bcc44efb7e@sports2calendar",
+    "title": "曼城 vs. 赫尔城 (Manchester City vs. Hull City)",
+    "competition": "英超",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-12-19T16:00:00+01:00",
+    "end_time": "2026-12-19T18:30:00",
+    "details": "2026/2027赛季英超第16轮，CCTV-5 电视现场直播（16:00 CET / 北京时间 12月19日 23:00 开球，22:55 起播）",
+    "created_at": "2026-12-17T10:08:00",
+    "gcal_synced": true,
+    "gcal_link": "https://www.google.com/calendar/event?eid=dHY0a2dlMDdoN3JlamM2MWxyNDAzazhjZW8gMzY4ZDY4NmIwZDg3MmQxODEzYTVlNWVkODdhODA5YWQwZTQ3OTFmYTMyYjU0ODU5ZjYyMGRlYWI1YTMxNzQ3ZEBn"
+  },
+  {
+    "uid": "d6849237b7114790cb2fb36d59171c0f@sports2calendar",
+    "title": "AC米兰 vs. 科莫 (AC Milan vs. Como)",
+    "competition": "意甲",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-12-19T18:00:00+01:00",
+    "end_time": "2026-12-19T20:30:00",
+    "details": "2026/2027赛季意甲第16轮，CCTV-5 电视现场直播（18:00 CET / 北京时间 12月20日 01:00 开球）",
+    "created_at": "2026-12-17T10:08:00",
+    "gcal_synced": true,
+    "gcal_link": "https://www.google.com/calendar/event?eid=dmdobXEzNjNyNG43dHRhajBqZ3M3YTkyOTQgMzY4ZDY4NmIwZDg3MmQxODEzYTVlNWVkODdhODA5YWQwZTQ3OTFmYTMyYjU0ODU5ZjYyMGRlYWI1YTMxNzQ3ZEBn"
+  },
+  {
+    "uid": "06e15c78d8d932ac4fd28ea49019ed21@sports2calendar",
+    "title": "休斯敦火箭 vs. 孟菲斯灰熊 (Houston Rockets vs. Memphis Grizzlies)",
+    "competition": "NBA",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-12-19T02:00:00+01:00",
+    "end_time": "2026-12-19T04:30:00",
+    "details": "2026/2027赛季NBA常规赛，CCTV-5 电视现场直播（12月19日 02:00 CET / 北京时间 09:00 开赛）",
+    "created_at": "2026-12-18T10:05:11.882491",
+    "gcal_synced": true,
+    "gcal_link": "https://www.google.com/calendar/event?eid=ZDE1bjZ2cXQyaTdpNWJ1dmhrc3EwNGExM2cgMzY4ZDY4NmIwZDg3MmQxODEzYTVlNWVkODdhODA5YWQwZTQ3OTFmYTMyYjU0ODU5ZjYyMGRlYWI1YTMxNzQ3ZEBn"
+  },
+  {
+    "uid": "bec526756172892f7a510909ebbd2bb4@sports2calendar",
+    "title": "洛杉矶湖人 vs. 丹佛掘金 (Los Angeles Lakers vs. Denver Nuggets)",
+    "competition": "NBA",
+    "broadcaster": "CCTV-5",
+    "start_time": "2026-12-20T03:00:00+01:00",
+    "end_time": "2026-12-20T05:30:00",
+    "details": "2026/2027赛季NBA常规赛，CCTV-5 电视现场直播（12月20日 03:00 CET / 北京时间 10:00 开赛）",
+    "created_at": "2026-12-18T10:05:19.433878",
+    "gcal_synced": true,
+    "gcal_link": "https://www.google.com/calendar/event?eid=cjRqNGkyMGt2Z3BobjBrYmJscGNhZm9kbnMgMzY4ZDY4NmIwZDg3MmQxODEzYTVlNWVkODdhODA5YWQwZTQ3OTFmYTMyYjU0ODU5ZjYyMGRlYWI1YTMxNzQ3ZEBn"
   }
 ]

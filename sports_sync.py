@@ -9,6 +9,10 @@ import os
 import datetime
 import hashlib
 import subprocess
+import re
+from zoneinfo import ZoneInfo
+
+BERLIN_TZ = ZoneInfo("Europe/Berlin")
 
 WORKSPACE_DIR = os.path.dirname(os.path.abspath(__file__))
 CALENDAR_FILE = os.path.join(WORKSPACE_DIR, "sports_schedule.ics")
@@ -52,13 +56,12 @@ def generate_uid(title, start_time, broadcaster):
     return hashlib.md5(raw).hexdigest() + "@sports2calendar"
 
 def format_ics_date(dt_str):
-    # Expects ISO format: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD HH:MM
-    dt_str = dt_str.replace(" ", "T")
+    """Format an ISO datetime string as UTC YYYYMMDDTHHMMSSZ for RFC 5545 compatibility."""
     try:
-        dt = datetime.datetime.fromisoformat(dt_str)
+        dt = datetime.datetime.fromisoformat(normalize_rfc3339(dt_str))
     except Exception:
-        dt = datetime.datetime.strptime(dt_str[:16], "%Y-%m-%dT%H:%M")
-    return dt.strftime("%Y%m%dT%H%M%S")
+        dt = datetime.datetime.strptime(dt_str[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=BERLIN_TZ)
+    return dt.astimezone(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 def export_ics(events):
     lines = [
@@ -90,6 +93,7 @@ def export_ics(events):
             f"SUMMARY:{summary}",
             f"DESCRIPTION:{desc}",
             f"LOCATION:{ev['broadcaster']}",
+            "TRANSP:TRANSPARENT",
             "STATUS:CONFIRMED",
             "BEGIN:VALARM",
             "TRIGGER:-PT30M",
@@ -112,18 +116,54 @@ def send_notification(title, message):
     except Exception:
         pass
 
+def normalize_rfc3339(dt_str):
+    """Normalize an ISO datetime string to RFC3339 with Europe/Berlin offset if naive."""
+    s = dt_str.strip().replace(" ", "T")
+    dt = datetime.datetime.fromisoformat(s)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=BERLIN_TZ)
+    return dt.isoformat()
+
+
+def find_existing_gcal_event(calendar_id, summary, start_rfc3339):
+    """Check via readonly gcalendar if an event with the same summary already exists on that day."""
+    try:
+        dt = datetime.datetime.fromisoformat(start_rfc3339)
+        day_start = (dt - datetime.timedelta(hours=2)).isoformat()
+        day_end = (dt + datetime.timedelta(hours=6)).isoformat()
+        cmd = [
+            "gcalendar", "readonly", "events",
+            "--cal", calendar_id,
+            "--start", day_start,
+            "--end", day_end,
+            "--max", "50",
+            "--json",
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if res.returncode != 0 or not res.stdout.strip():
+            return None
+        items = json.loads(res.stdout)
+        for item in items:
+            if item.get("summary") == summary:
+                return item.get("htmlLink") or item.get("id") or "exists"
+    except Exception:
+        return None
+    return None
+
+
 def sync_to_google_calendar(ev):
     calendar_id = os.environ.get("GOOGLE_CALENDAR_ID", "primary")
     summary = f"[{ev['broadcaster']}] {ev['title']}"
     desc = f"Competition: {ev.get('competition', '')}\nBroadcaster: {ev['broadcaster']}\nDetails: {ev.get('details', '')}"
 
-    # Format RFC3339 with timezone offset
-    st = ev["start_time"].replace(" ", "T")
-    if "+" not in st and not st.endswith("Z"):
-        st += "+01:00"
-    et = (ev.get("end_time") or ev["start_time"]).replace(" ", "T")
-    if "+" not in et and not et.endswith("Z"):
-        et += "+01:00"
+    st = normalize_rfc3339(ev["start_time"])
+    et = normalize_rfc3339(ev.get("end_time") or ev["start_time"])
+
+    existing_link = find_existing_gcal_event(calendar_id, summary, st)
+    if existing_link:
+        ev["gcal_link"] = existing_link
+        print(f"[GOOGLE CALENDAR] Already exists in {calendar_id}: {summary}")
+        return True
 
     cmd = [
         "gcalendar", "mutate", "create",
@@ -139,11 +179,21 @@ def sync_to_google_calendar(ev):
         res = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if res.returncode == 0:
             output = (res.stdout or "").strip()
+            match = re.search(r"Link:\s*(\S+)", output)
+            if match:
+                ev["gcal_link"] = match.group(1)
             print(f"[GOOGLE CALENDAR] Successfully synced to {calendar_id}: {summary}")
             if output:
                 print(output)
             return True
-        print(f"[GOOGLE CALENDAR] Sync error (exit {res.returncode}): {(res.stderr or res.stdout).strip()}")
+        err_msg = (res.stderr or res.stdout or "").strip()
+        if "violates the current security policy" in err_msg:
+            print(f"[GOOGLE CALENDAR] Blocked by permission policy (needs gcalendar.create): {summary}")
+        else:
+            print(f"[GOOGLE CALENDAR] Sync error (exit {res.returncode}): {err_msg}")
+        return False
+    except FileNotFoundError:
+        print("[GOOGLE CALENDAR] Error: 'gcalendar' CLI not found on PATH (run inside Antigravity or install gcalendar CLI).")
         return False
     except Exception as e:
         print(f"[GOOGLE CALENDAR] Exception: {e}")
@@ -184,11 +234,11 @@ def add_event(title, competition, broadcaster, start_time, end_time="", details=
             return False
 
     if not end_time:
-        # Default duration: 2.5 hours
+        # Default duration: 2.5 hours, preserving timezone offset
         try:
-            st = datetime.datetime.fromisoformat(start_time.replace(" ", "T"))
+            st = datetime.datetime.fromisoformat(normalize_rfc3339(start_time))
             et = st + datetime.timedelta(hours=2.5)
-            end_time = et.strftime("%Y-%m-%dT%H:%M:%S")
+            end_time = et.isoformat()
         except Exception:
             end_time = start_time
 
@@ -224,10 +274,7 @@ def sync_pending(include_past=False):
             continue
         if not include_past:
             try:
-                st_str = ev["start_time"].replace(" ", "T")
-                if "+" not in st_str and not st_str.endswith("Z"):
-                    st_str += "+01:00"
-                st_dt = datetime.datetime.fromisoformat(st_str)
+                st_dt = datetime.datetime.fromisoformat(normalize_rfc3339(ev["start_time"]))
                 if st_dt.astimezone(datetime.timezone.utc) < now:
                     continue
             except Exception:
